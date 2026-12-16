@@ -11,9 +11,13 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
-// Mount Auth and Admin Routes
+// Routes
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
+app.use('/api/public', require('./routes/publicRoutes'));
+app.use('/api/church', require('./routes/churchRoutes'));
+app.use('/api/preschool', require('./routes/preschoolRoutes'));
+app.use('/api/member', require('./routes/memberRoutes'));
 
 app.get('/', (req, res) => res.send('SJLC MERN API Running'));
 
