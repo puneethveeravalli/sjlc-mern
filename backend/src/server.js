@@ -18,6 +18,7 @@ app.use('/api/public', require('./routes/publicRoutes'));
 app.use('/api/church', require('./routes/churchRoutes'));
 app.use('/api/preschool', require('./routes/preschoolRoutes'));
 app.use('/api/member', require('./routes/memberRoutes'));
+app.use('/api/pages', require('./routes/pageRoutes'));
 
 app.get('/', (req, res) => res.send('SJLC MERN API Running'));
 

@@ -5,13 +5,14 @@ const User = require('./models/User');
 
 const seedData = async () => {
   await connectDB();
+
   await Department.deleteMany();
   await User.deleteMany();
 
   const departments = await Department.insertMany([
-    { name: 'Church Department', code: 'church', description: 'Church Ministries & Worship' },
-    { name: 'Preschool Department', code: 'preschool', description: 'Early Childhood Education' },
-    { name: 'Administration', code: 'admin', description: 'System Administration' },
+    { name: 'Church Department', code: 'church', description: 'Worship, Ministries & Church Operations' },
+    { name: 'Preschool Department', code: 'preschool', description: 'Early Childhood Education & Admissions' },
+    { name: 'Administration', code: 'admin', description: 'Global System Administration' },
   ]);
 
   const adminDept = departments.find((d) => d.code === 'admin');
@@ -28,7 +29,7 @@ const seedData = async () => {
     isActive: true,
   });
 
-  console.log('Seed Complete! Login: admin@sjlc.com / AdminPassword123!');
+  console.log('Seed Complete: Initial Super Admin & Departments ready.');
   process.exit();
 };
 
